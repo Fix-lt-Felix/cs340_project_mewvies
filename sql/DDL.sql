@@ -12,23 +12,23 @@
 *               work, no AI was used.                        *
 ************************************************************ */
 
----------------------------------
+-- -------------------------------
 -- Disable Foreign Key checks  --
----------------------------------
+-- -------------------------------
 SET FOREIGN_KEY_CHECKS = 0;
 SET AUTOCOMMIT = 0;
 
 
----------------------------------------------
+-- -------------------------------------------
 -- Create Schema if it does not yet exist  --
----------------------------------------------
+-- -------------------------------------------
 CREATE SCHEMA IF NOT EXISTS mewvies_database DEFAULT CHARACTER SET utf8 ;
 USE mewvies_database;
 
 
----------------------------------------
+-- -------------------------------------
 -- Table Structures for Users Table  --
----------------------------------------
+-- -------------------------------------
 
 -- Create Users Table
 DROP TABLE IF EXISTS Users;
@@ -49,9 +49,9 @@ INSERT INTO Users (`email`,`userName`,`firstName`,`lastName`)
             ('Grohl@example.com', 	"Everlong", 'Dave', 'Grohl' );
 
 
-----------------------------------------
+-- --------------------------------------
 -- Table Structures for Movies Table  --
-----------------------------------------
+-- --------------------------------------
 
 -- Create Movies Table
 DROP TABLE IF EXISTS Movies;
@@ -70,9 +70,9 @@ INSERT INTO Movies(`movieName`, `releaseDate`)
             ('Rush Hour', '1998-09-18');
 
 
------------------------------------------
+-- ---------------------------------------
 -- Table Structures for Reviews Table  --
------------------------------------------
+-- ---------------------------------------
 
 -- Create Reviews Table
 DROP TABLE IF EXISTS Reviews;
@@ -102,9 +102,9 @@ INSERT INTO Reviews (`userID`, `movieID`, `rating`, `spoilerAlert`, `reviewConte
             7, 0, "This movie is a parody of Chinese martial arts with a funny story.");
 
 
-----------------------------------------
+-- --------------------------------------
 -- Table Structures for Genres Table  --
-----------------------------------------
+-- --------------------------------------
 
 -- Create Genres Table
 DROP TABLE IF EXISTS Genres;
@@ -121,9 +121,9 @@ INSERT INTO Genres(`genreName`)
             ('Drama');
 
 
----------------------------------------------
+-- -------------------------------------------
 -- Table Structures for MovieGenres Table  --
----------------------------------------------
+-- -------------------------------------------
 
 -- Create MovieGenres Intersection Table
 DROP TABLE IF EXISTS MovieGenres;
@@ -147,8 +147,8 @@ INSERT INTO MovieGenres(`movieID`, `genreID`)
             ( SELECT genreId FROM Genres WHERE  genreName = "Action"));
 
 
---------------------------------
+-- ------------------------------
 -- Enable Foreign Key checks  --
---------------------------------
+-- ------------------------------
 SET FOREIGN_KEY_CHECKS = 1;
 COMMIT;
