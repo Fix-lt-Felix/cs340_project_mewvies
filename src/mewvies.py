@@ -1,11 +1,17 @@
 """
-This file is the Python Application-Tier code that defines
-the class implementing the application-tier interface.
+    Group 79 - Mewvies
+    CS340 Project Step 3, Fall 2026
+    Felix Chavez and Edgar Montalvo Macuixtle
+    Date: 11-05-2026
 
-Citation:
-    Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
-    Used for reviewing SQL query syntax to get the average rating of a movie and for
-    debugging database joins.
+    mewvies.py:
+    This file is the Python Application-Tier code that defines
+    the class implementing the application-tier interface.
+
+    Citation:
+        Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
+        Used for reviewing SQL query syntax to get the average rating of a movie and for
+        debugging database joins.
 """
 
 
@@ -84,29 +90,6 @@ class Mewvies_queries(object):
 
         cursor.execute(sql, (userName,))
         results = cursor.fetchone()
-
-        return results
-
-    def get_user_reviews(self, userName):
-        """ Get all the reviews made by a user """
-        cursor = self.cursor
-
-        sql = """
-            SELECT
-                Movies.movieName,
-                Reviews.spoilerAlert,
-                Reviews.reviewContent,
-                Reviews.rating,
-                Reviews.dateCreated
-            FROM Reviews
-            INNER JOIN Users ON Reviews.userID = Users.userID
-            INNER JOIN Movies ON Reviews.movieID = Movies.movieID
-            WHERE Users.userName = %s
-            ORDER BY Reviews.dateCreated DESC
-        """
-
-        cursor.execute(sql, (userName,))
-        results = cursor.fetchall()
 
         return results
 
@@ -204,6 +187,29 @@ class Mewvies_queries(object):
         results = cursor.fetchall()
         return results
 
+    def get_user_reviews(self, userName):
+        """ Get all the reviews made by a user """
+        cursor = self.cursor
+
+        sql = """
+            SELECT
+                Movies.movieName,
+                Reviews.spoilerAlert,
+                Reviews.reviewContent,
+                Reviews.rating,
+                Reviews.dateCreated
+            FROM Reviews
+            INNER JOIN Users ON Reviews.userID = Users.userID
+            INNER JOIN Movies ON Reviews.movieID = Movies.movieID
+            WHERE Users.userName = %s
+            ORDER BY Reviews.dateCreated DESC
+        """
+
+        cursor.execute(sql, (userName,))
+        results = cursor.fetchall()
+
+        return results
+
     # Genres
     def get_all_genres(self):
         """ Get all genres from the Genres table """
@@ -220,6 +226,26 @@ class Mewvies_queries(object):
                 Genres.genreID,
                 Genres.genreName
             ORDER BY Genres.genreName
+        """
+
+        cursor.execute(sql)
+        results = cursor.fetchall()
+        return results
+
+    # MovieGenres
+    def get_all_movieGenres(self):
+        """ Get all movie genres from the MovieGenres intersection table """
+        cursor = self.cursor
+
+        sql = """
+            SELECT
+                MovieGenres.movieGenresID,
+                Movies.movieName,
+                Genres.genreName
+            FROM MovieGenres
+            INNER JOIN Movies ON MovieGenres.movieID = Movies.movieID
+            INNER JOIN Genres ON MovieGenres.genreID = Genres.genreID
+            ORDER BY MovieGenres.movieGenresID
         """
 
         cursor.execute(sql)
@@ -249,25 +275,6 @@ class Mewvies_queries(object):
         """
 
         cursor.execute(sql, (genreID,))
-        results = cursor.fetchall()
-        return results
-
-    def get_all_movieGenres(self):
-        """ Get all movie genres from the MovieGenres intersection table """
-        cursor = self.cursor
-
-        sql = """
-            SELECT
-                MovieGenres.movieGenresID,
-                Movies.movieName,
-                Genres.genreName
-            FROM MovieGenres
-            INNER JOIN Movies ON MovieGenres.movieID = Movies.movieID
-            INNER JOIN Genres ON MovieGenres.genreID = Genres.genreID
-            ORDER BY MovieGenres.movieGenresID
-        """
-
-        cursor.execute(sql)
         results = cursor.fetchall()
         return results
 

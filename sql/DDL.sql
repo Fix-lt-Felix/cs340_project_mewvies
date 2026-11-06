@@ -4,6 +4,7 @@
 *    Felix Chavez and Edgar Montalvo Macuixtle               *
 *    Date: 10-26-2026                                        *
 *                                                            *
+*    DDL.sql:                                                *
 *    The following queries will create the 5 tables,         *
 *    checking for existence and droping those that do exist. *
 *    Then 3 sample rows will be inserted to each table.      *
