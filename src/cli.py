@@ -24,9 +24,10 @@ queries = Mewvies_queries(cursor, conn)
 # Citation for the following function:
 # Date: 11/03/2026
 # Copied from:
-# Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. 
+# Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
 # https://claude.ai
 # Prompt: "Create a function in python that neatly displays the MySQL output [(id,...)...] into a table."
+
 
 def display_table(columns, rows):
     """Display query results in a neatly formatted table."""
