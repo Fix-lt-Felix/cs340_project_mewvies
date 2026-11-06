@@ -4,6 +4,7 @@
 *    Felix Chavez and Edgar Montalvo Macuixtle               *
 *    Date: 10-26-2026                                        *
 *                                                            *
+*    DDL.sql:                                                *
 *    The following queries will create the 5 tables,         *
 *    checking for existence and droping those that do exist. *
 *    Then 3 sample rows will be inserted to each table.      *
@@ -46,7 +47,7 @@ CREATE TABLE Users (
 INSERT INTO Users (`email`,`userName`,`firstName`,`lastName`)
     VALUES  ('useremail1@example.com', 'PabloHoney', 'Thom', 'Yorke'),
             ('ohtani@example.com', 'shotime', 'Shohei', 'Ohtani'),
-            ('Grohl@example.com', 	"Everlong", 'Dave', 'Grohl' );
+            ('Grohl@example.com', 	'Everlong', 'Dave', 'Grohl' );
 
 
 -- --------------------------------------
@@ -94,12 +95,17 @@ CREATE TABLE Reviews(
 
 -- Populate Reviews table with sample data
 INSERT INTO Reviews (`userID`, `movieID`, `rating`, `spoilerAlert`, `reviewContent`)
-    VALUES  ((SELECT userID from Users WHERE userName = 'Everlong'), (SELECT movieID from Movies WHERE movieName = 'Rush Hour' AND releaseDate = '1998-09-18'),
-            8.4, 0, "Overall one of the funniest movies I have seen. Chris Tucker and Jackie Chan are a dynamic duo."),
-            ((SELECT userID from Users WHERE userName = 'shotime'), (SELECT movieID from Movies WHERE movieName = 'Fight Club' AND releaseDate = '1999-10-15'),
-            8.7, 1, "The plot twist where tyler Durden was the alter ego of The Narrator! I never expected it!"),
-            ((SELECT userID from Users WHERE userName = 'PabloHoney'), (SELECT movieID from Movies WHERE movieName = 'Kung Fu Hustle' AND releaseDate = '2005-01-25'),
-            7, 0, "This movie is a parody of Chinese martial arts with a funny story.");
+    VALUES  ((SELECT userID from Users WHERE userName = 'Everlong'),
+            (SELECT movieID from Movies WHERE movieName = 'Rush Hour' AND releaseDate = '1998-09-18'),
+            8.4, 0, 'Overall one of the funniest movies I have seen. Chris Tucker and Jackie Chan are a dynamic duo.'),
+
+            ((SELECT userID from Users WHERE userName = 'shotime'),
+            (SELECT movieID from Movies WHERE movieName = 'Fight Club' AND releaseDate = '1999-10-15'),
+            8.7, 1, 'The plot twist where tyler Durden was the alter ego of The Narrator! I never expected it!'),
+
+            ((SELECT userID from Users WHERE userName = 'PabloHoney'), 
+            (SELECT movieID from Movies WHERE movieName = 'Kung Fu Hustle' AND releaseDate = '2005-01-25'),
+            7, 0, 'This movie is a parody of Chinese martial arts with a funny story.');
 
 
 -- --------------------------------------
@@ -140,11 +146,13 @@ CREATE TABLE MovieGenres (
 -- Populate MovieGenres table with sample data
 INSERT INTO MovieGenres(`movieID`, `genreID`) 
     VALUES  (( SELECT movieId FROM Movies WHERE movieName = 'Fight Club' and releaseDate='1999-10-15'),
-            ( SELECT genreId FROM Genres WHERE genreName = "Drama")),
+            ( SELECT genreId FROM Genres WHERE genreName = 'Drama')),
+
             ((SELECT movieId FROM Movies WHERE movieName = 'Kung Fu Hustle' and releaseDate='2005-01-25'),
-            ( SELECT genreId FROM Genres WHERE  genreName = "Comedy")),
+            ( SELECT genreId FROM Genres WHERE  genreName = 'Comedy')),
+
             ((SELECT movieId FROM Movies WHERE movieName = 'Rush Hour' and releaseDate='1998-09-18'), 
-            ( SELECT genreId FROM Genres WHERE  genreName = "Action"));
+            ( SELECT genreId FROM Genres WHERE  genreName = 'Action'));
 
 
 -- ------------------------------
