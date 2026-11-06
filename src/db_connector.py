@@ -1,12 +1,18 @@
 """
-Creates and closes connections with the mewvies_database.
+    Group 79 - Mewvies                 
+    CS340 Project Step 3, Fall 2026               
+    Felix Chavez and Edgar Montalvo Macuixtle
+    Date: 11-05-2026
 
-Citation: Code was adapted from Week 5: Advanced SQL Assignment. Error
-          handling was added for connectiong to database.
+    db_connector.py:
+    Creates and closes connections with the mewvies_database.
+
+    Citation: Code was adapted from Week 5: Advanced SQL Assignment. Error
+            handling was added for connectiong to database.
 
 
-Curry, M. (November 2026). CS340 Fall 2026
-Canvas: Advanced SQL Assignment (on Gradescope) [Course material].
+    Curry, M. (November 2026). CS340 Fall 2026
+    Canvas: Advanced SQL Assignment (on Gradescope) [Course material].
 
 """
 
