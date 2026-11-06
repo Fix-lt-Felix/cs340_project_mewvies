@@ -1,6 +1,6 @@
 """
-    Group 79 - Mewvies                 
-    CS340 Project Step 3, Fall 2026               
+    Group 79 - Mewvies            
+    CS340 Project Step 3, Fall 2026     
     Felix Chavez and Edgar Montalvo Macuixtle
     Date: 11-05-2026
 
