@@ -4,9 +4,10 @@ the class implementing the application-tier interface.
 
 Citation:
     Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
-    Used for reviewing SQL query syntax to get the average rating of a movie and for 
+    Used for reviewing SQL query syntax to get the average rating of a movie and for
     debugging database joins.
 """
+
 
 class Mewvies_queries(object):
     """
@@ -35,11 +36,11 @@ class Mewvies_queries(object):
         cursor = self.cursor
 
         sql = """
-            SELECT 
-                Users.userID, 
-                Users.firstName, 
-                Users.lastName, 
-                Users.userName, 
+            SELECT
+                Users.userID,
+                Users.firstName,
+                Users.lastName,
+                Users.userName,
                 Users.email,
                 Users.dateCreated,
                 COUNT(Reviews.reviewID) AS totalReviews
@@ -65,9 +66,9 @@ class Mewvies_queries(object):
         cursor = self.cursor
 
         sql = """
-            SELECT 
-                Users.userID, 
-                Users.userName, 
+            SELECT
+                Users.userID,
+                Users.userName,
                 Users.email,
                 Users.dateCreated,
                 COUNT(Reviews.reviewID) AS totalReviews
@@ -91,7 +92,7 @@ class Mewvies_queries(object):
         cursor = self.cursor
 
         sql = """
-            SELECT 
+            SELECT
                 Movies.movieName,
                 Reviews.spoilerAlert,
                 Reviews.reviewContent,
@@ -107,7 +108,7 @@ class Mewvies_queries(object):
         cursor.execute(sql, (userName,))
         results = cursor.fetchall()
 
-        return results     
+        return results
 
     # Movies
     def get_all_movies(self):
@@ -201,7 +202,7 @@ class Mewvies_queries(object):
 
         cursor.execute(sql, (movieID,))
         results = cursor.fetchall()
-        return results  
+        return results
 
     # Genres
     def get_all_genres(self):
@@ -250,7 +251,6 @@ class Mewvies_queries(object):
         cursor.execute(sql, (genreID,))
         results = cursor.fetchall()
         return results
-        
 
     def get_all_movieGenres(self):
         """ Get all movie genres from the MovieGenres intersection table """
@@ -287,10 +287,10 @@ class Mewvies_queries(object):
         result = cursor.rowcount
         return result
 
-
     # ---------------------------------------
     # Update: UPDATE query
     # ---------------------------------------
+
     def update_movie_genre(self, movieGenresID, movieID, genreID):
         """ Updates an existing element in the MovieGenres table """
         cursor = self.cursor
@@ -314,7 +314,7 @@ class Mewvies_queries(object):
         cursor = self.cursor
 
         sql = """
-        DELETE FROM MovieGenres 
+        DELETE FROM MovieGenres
         WHERE movieGenresID = %s
         """
 

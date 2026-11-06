@@ -7,7 +7,7 @@ successful execution.
 
 Citation:
     Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
-    Used for creating a function that neatly displays into a table the resulting data from the 
+    Used for creating a function that neatly displays into a table the resulting data from the
     application-tier interface.
 """
 
@@ -27,6 +27,7 @@ queries = Mewvies_queries(cursor, conn)
 # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. 
 # https://claude.ai
 # Prompt: "Create a function in python that neatly displays the MySQL output [(id,...)...] into a table."
+
 def display_table(columns, rows):
     """Display query results in a neatly formatted table."""
 
