@@ -1,14 +1,20 @@
 """
-This file is the python test/driver application.
+    Group 79 - Mewvies                 
+    CS340 Project Step 3, Fall 2026               
+    Felix Chavez and Edgar Montalvo Macuixtle
+    Date: 11-05-2026
 
-It establishes a connection with the database, imports the application-tier class,
-and calls every method in the application-tier. The output is then displayed to demonstrate
-successful execution.
+    cli.py:
+    This file is the python test/driver application.
 
-Citation:
-    Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
-    Used for creating a function that neatly displays into a table the resulting data from the
-    application-tier interface.
+    It establishes a connection with the database, imports the application-tier class,
+    and calls every method in the application-tier. The output is then displayed to demonstrate
+    successful execution.
+
+    Citation:
+        Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
+        Used for creating a function that neatly displays into a table the resulting data from the
+        application-tier interface.
 """
 
 from db_connector import create_connection, close_connection
