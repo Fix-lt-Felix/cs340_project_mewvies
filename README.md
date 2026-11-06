@@ -42,31 +42,28 @@ Database Setup
 You might need two terminals but one works fine for this part. A second terminal is highly recommended one to host your database initialization commands, and a second to run the standalone Python interface application.
 
 #### 1. Login into MySQL server
-Run the following command to set up the database and load the project schema.
- ``` 
- mysql -u <user> -p -e "CREATE DATABASE mewvies;" 
- ```
+Load the project DDL file.
 
 ```
-mysql -u <user> -p mewvies < sql/DDL.sql
+mysql -u <user> -p < sql/DDL.sql
 ```
-
-#### 2. Install Dependency
-If you have not installed MySQL connector dependency that allows you to connect to the database, run the following command in the terminal:  
-
-```
-python -m pip install mysql-connector-python.
-```
-
-This program was developed and tested using MySQL 8.0 Command Line Client (CLI).
 
 
 Running the Application
 --------------------------------------------------
 After setting up the database and installing the required Python library:
 1. On a second terminal, navigate to the root directory (CS340-project/)
-2. Make sure either MySQL or MariaDB server is running.
-3. Run the following command: 
+2. Make sure either MySQL or MariaDB server is running on a different terminal.
+
+#### 3. Install Dependency
+If you have not installed MySQL connector dependency that allows you to connect to the database, run the following command in the terminal:  
+
+```
+python -m pip install mysql-connector-python.
+```
+
+This program was developed and tested using MySQL 8.0 Command Line Client (CLI). After the dependecy has installed, run the following command.
+
 ```bash
 python src/cli.py
 ```
@@ -77,18 +74,25 @@ The expected output will be all information on the tables for User, Movie, Revie
 
 | Test | Operation | Expected Result |
 | --- | --- | --- |
-| 1 | Read all users | All user records are returned |
-| 2 | Read user profile | User profile record is returned (username, email, totalReviews, account created) |
-| 3 | Read all movies | All movies are returned |
-| 4 | Read movie info | include total reviews...maybe average review score? |
-| 5 | Read all reviews | All reviews posted by users are returned |
-| 6 | Read a Users reviews | Returns all reviews posted by that individual user. |
-| 7 | Read a Movies reviews | Returns all reviews for that movie |
-| 8 | Read all genres | Returns all genres |
-| 9 | Read all movies for a genre | Returns movies that fall into a specific genre |
+| 1 | Read_all_users       | userID, userName, firstName, lastName, email, dateCreated, totalReviews        |
+| 2 | Read_user_profile    | userID, userName, email, dateCreated, totalReviews                         |
+| 3 | Read_user_reviews    | movieName, spoilerAlert, reviewContent, rating, dateCreated|
+| 4 | Read_all_movies      | movieID, movieName, releaseDate, totalReviews, averageRating                       |
+| 5 | Read_movie_info       | movieID, movieName, releaseDate, totalReviews, averageRating                       |
+| 6 | Read_all_reviews      | reviewID, userName, movieName, spoilerAlert, reviewContent, rating, dateCreated  |
+| 7 | Read_movie_reviews    | userName, spoilerAlert, reviewContent, rating, dateCreated                |
+| 8 | Read_movies_of_genre | movieID, movieName, releaseDate, totalReviews, averageRating                       |
+| 9 | Read_all_movieGenres | movieGenresID, movieName, genreName |
+10  | add_movie_genre      | movieGenresID, movieName, genreName  |
+11  | update_movie_genre    | movieGenresID, movieName, genreName |
+12  | delete_movie_genre    | movieGenresID, movieName, genreName |
+
 
  Acknowledgements and Citations
  --------------------------------------------------
+ AI was used to check Markdown grammar, create an easy to read display table for results in cli.py (results were already being returned just not easy to read format), reviewing syntax for geting a rating score in mewview.py, adapting code from Week 5: Advanced SQL Assignment. 
+
+ All other work is orginal.    
 ### cli.py
 It establishes a connection with the database, imports the application-tier class,
 and calls every method in the application-tier. The output is then displayed to demonstrate
