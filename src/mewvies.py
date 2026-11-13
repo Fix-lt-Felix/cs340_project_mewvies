@@ -252,7 +252,7 @@ class Mewvies_queries(object):
         results = cursor.fetchall()
         return results
 
-    def get_movies_of_genre(self, genreID):
+    def get_movies_by_genre(self, genreID):
         """ Gets all movies of a genre """
         cursor = self.cursor
 

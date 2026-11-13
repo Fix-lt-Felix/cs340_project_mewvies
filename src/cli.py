@@ -95,7 +95,7 @@ def display_table(columns, rows):
 # ---------------------------------------
 print("\n--- get_all_users() ---")
 display_table(
-    ["userID", "userName", "firstName", "lastName",
+    ["userID", "firstName", "lastName", "userName",
      "email", "dateCreated", "totalReviews"],
     queries.get_all_users()
 )
@@ -150,7 +150,7 @@ display_table(
     queries.get_all_genres()
 )
 
-print("\n--- get_movies_of_genre(genreID) ---")
+print("\n--- get_movies_by_genre(genreID) ---")
 display_table(
     ["movieID", "movieName", "releaseDate",
      "totalReviews", "averageRating"],
