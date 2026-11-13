@@ -54,4 +54,4 @@ def close_connection(conn, cursor):
         cursor.close()
         conn.close()
     except mysql.connector.Error as e:
-       print("Error closing database connection:", e) 
+        print("Error closing database connection:", e)

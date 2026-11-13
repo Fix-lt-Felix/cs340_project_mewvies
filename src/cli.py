@@ -104,7 +104,7 @@ def main():
         print("\n--- get_all_users() ---")
         display_table(
             ["userID", "firstName", "lastName", "userName",
-            "email", "dateCreated", "totalReviews"],
+             "email", "dateCreated", "totalReviews"],
             queries.get_all_users()
         )
 
@@ -125,7 +125,7 @@ def main():
         print("\n--- get_all_movies() ---")
         display_table(
             ["movieID", "movieName", "releaseDate",
-            "totalReviews", "averageRating"],
+             "totalReviews", "averageRating"],
             queries.get_all_movies()
         )
 
@@ -138,21 +138,21 @@ def main():
 
         display_table(
             ["movieID", "movieName", "releaseDate",
-                "totalReviews", "averageRating"],
+             "totalReviews", "averageRating"],
             [movie]
         )
 
         print("\n--- get_all_reviews() ---")
         display_table(
             ["reviewID", "userName", "movieName", "spoilerAlert",
-            "reviewContent", "rating", "dateCreated"],
+             "reviewContent", "rating", "dateCreated"],
             queries.get_all_reviews()
         )
 
         print("\n--- get_movie_reviews(movieID) ---")
         display_table(
             ["userName", "spoilerAlert", "reviewContent",
-            "rating", "dateCreated"],
+             "rating", "dateCreated"],
             queries.get_movie_reviews(1)
         )
 
@@ -169,7 +169,7 @@ def main():
         print("\n--- get_movies_by_genre(genreID) ---")
         display_table(
             ["movieID", "movieName", "releaseDate",
-            "totalReviews", "averageRating"],
+             "totalReviews", "averageRating"],
             queries.get_movies_by_genre(1)
         )
 
@@ -255,6 +255,7 @@ def main():
     finally:
         # Close the connection to the database
         close_connection(conn, cursor)
+
 
 if __name__ == "__main__":
     main()
