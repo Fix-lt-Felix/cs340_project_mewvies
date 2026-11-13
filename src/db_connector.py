@@ -20,11 +20,14 @@ import mysql.connector
 
 
 def create_connection():
+    conn = None
+    cursor = None
+
     try:
         # replace with your actual DB credentials
         conn = mysql.connector.connect(
-            host='localhost',
-            user='root',
+            host='',
+            user='',
             password='',
             database='mewvies_database'
         )
@@ -36,9 +39,19 @@ def create_connection():
     except mysql.connector.Error as e:
         print("Error connecting to mewvies_database: ", e)
 
+    # Close any resources that were created before the error
+    if cursor is not None:
+        cursor.close()
+
+    if conn is not None and conn.is_connected():
+        conn.close()
+
     return None, None
 
 
 def close_connection(conn, cursor):
-    cursor.close()
-    conn.close()
+    try:
+        cursor.close()
+        conn.close()
+    except mysql.connector.Error as e:
+       print("Error closing database connection:", e) 

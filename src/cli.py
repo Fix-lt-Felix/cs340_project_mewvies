@@ -20,12 +20,9 @@
 from db_connector import create_connection, close_connection
 from mewvies import Mewvies_queries
 
-# Establish the database connection
-conn, cursor = create_connection()
-queries = Mewvies_queries(cursor, conn)
 
 # ---------------------------------------
-# Helper functions to display data
+# Helper function to display data
 # ---------------------------------------
 # Citation for the following function:
 # Date: 11/03/2026
@@ -90,108 +87,174 @@ def display_table(columns, rows):
     print("Total rows:", len(rows))
 
 
-# ---------------------------------------
-# Read: SELECT queries
-# ---------------------------------------
-print("\n--- get_all_users() ---")
-display_table(
-    ["userID", "firstName", "lastName", "userName",
-     "email", "dateCreated", "totalReviews"],
-    queries.get_all_users()
-)
+def main():
 
-print("\n--- get_user_profile(userName) ---")
-profile = queries.get_user_profile("PabloHoney")
+    # Establish the database connection
+    conn, cursor = create_connection()
+    if conn is None or cursor is None:
+        print("Could not connect to the database.")
+        return
 
-display_table(
-    ["userID", "userName", "email", "dateCreated", "totalReviews"],
-    [profile]
-)
+    try:
+        queries = Mewvies_queries(cursor, conn)
 
-print("\n--- get_user_reviews(userName) ---")
-display_table(
-    ["movieName", "spoilerAlert", "reviewContent", "rating", "dateCreated"],
-    queries.get_user_reviews("PabloHoney")
-)
+        # ---------------------------------------
+        # Read: SELECT queries
+        # ---------------------------------------
+        print("\n--- get_all_users() ---")
+        display_table(
+            ["userID", "firstName", "lastName", "userName",
+            "email", "dateCreated", "totalReviews"],
+            queries.get_all_users()
+        )
 
-print("\n--- get_all_movies() ---")
-display_table(
-    ["movieID", "movieName", "releaseDate",
-     "totalReviews", "averageRating"],
-    queries.get_all_movies()
-)
+        print("\n--- get_user_profile(userName) ---")
+        profile = queries.get_user_profile("PabloHoney")
 
-print("\n--- get_movie_info(movieID) ---")
-movie = queries.get_movie_info(1)
+        display_table(
+            ["userID", "userName", "email", "dateCreated", "totalReviews"],
+            [profile]
+        )
 
-display_table(
-    ["movieID", "movieName", "releaseDate",
-        "totalReviews", "averageRating"],
-    [movie]
-)
+        print("\n--- get_user_reviews(userName) ---")
+        display_table(
+            ["movieName", "spoilerAlert", "reviewContent", "rating", "dateCreated"],
+            queries.get_user_reviews("PabloHoney")
+        )
 
-print("\n--- get_all_reviews() ---")
-display_table(
-    ["reviewID", "userName", "movieName", "spoilerAlert",
-     "reviewContent", "rating", "dateCreated"],
-    queries.get_all_reviews()
-)
+        print("\n--- get_all_movies() ---")
+        display_table(
+            ["movieID", "movieName", "releaseDate",
+            "totalReviews", "averageRating"],
+            queries.get_all_movies()
+        )
 
-print("\n--- get_movie_reviews(movieID) ---")
-display_table(
-    ["userName", "spoilerAlert", "reviewContent",
-     "rating", "dateCreated"],
-    queries.get_movie_reviews(1)
-)
+        print("\n--- get_movie_by_id(movieID) ---")
+        movie = queries.get_movie_by_id(1)
+        display_table(cursor.column_names, [movie] if movie else [])
 
-print("\n--- get_all_genres() ---")
-display_table(
-    ["genreID", "genreName", "totalMovies"],
-    queries.get_all_genres()
-)
+        print("\n--- get_movie_info(movieID) ---")
+        movie = queries.get_movie_info(1)
 
-print("\n--- get_movies_by_genre(genreID) ---")
-display_table(
-    ["movieID", "movieName", "releaseDate",
-     "totalReviews", "averageRating"],
-    queries.get_movies_of_genre(1)
-)
+        display_table(
+            ["movieID", "movieName", "releaseDate",
+                "totalReviews", "averageRating"],
+            [movie]
+        )
 
-print("\n--- get_all_movieGenres() ---")
-display_table(
-    ["movieGenresID", "movieName", "genreName"],
-    queries.get_all_movieGenres()
-)
+        print("\n--- get_all_reviews() ---")
+        display_table(
+            ["reviewID", "userName", "movieName", "spoilerAlert",
+            "reviewContent", "rating", "dateCreated"],
+            queries.get_all_reviews()
+        )
 
-# --------------------------------------------
-# CREATE, UPDATE, DELETE queries
-# --------------------------------------------
-print("\n--- add_movie_genre(movieID, genreID) ---")
-result = queries.add_movie_genre(3, 3)
-print("Rows inserted:", result)
-display_table(
-    ["movieGenresID", "movieName", "genreName"],
-    queries.get_all_movieGenres()
-)
+        print("\n--- get_movie_reviews(movieID) ---")
+        display_table(
+            ["userName", "spoilerAlert", "reviewContent",
+            "rating", "dateCreated"],
+            queries.get_movie_reviews(1)
+        )
 
+        print("\n--- get_all_genres() ---")
+        display_table(
+            ["genreID", "genreName", "totalMovies"],
+            queries.get_all_genres()
+        )
 
-print("\n--- update_movie_genre(movieGenresID, movieID, genreID) ---")
-result = queries.update_movie_genre(4, 3, 1)
-print("Rows updated:", result)
+        print("\n--- get_genre_by_id(genreID) ---")
+        genre = queries.get_genre_by_id(1)
+        display_table(cursor.column_names, [genre] if genre else [])
 
-display_table(
-    ["movieGenresID", "movieName", "genreName"],
-    queries.get_all_movieGenres()
-)
+        print("\n--- get_movies_by_genre(genreID) ---")
+        display_table(
+            ["movieID", "movieName", "releaseDate",
+            "totalReviews", "averageRating"],
+            queries.get_movies_by_genre(1)
+        )
 
-print("\n--- delete_movie_genre(movieGenresID) ---")
-result = queries.delete_movie_genre(4)
-print("Rows deleted:", result)
+        print("\n--- get_all_movieGenres() ---")
+        display_table(
+            ["movieGenresID", "movieName", "genreName"],
+            queries.get_all_movieGenres()
+        )
 
-display_table(
-    ["movieGenresID", "movieName", "genreName"],
-    queries.get_all_movieGenres()
-)
+        # --------------------------------------------
+        # CREATE, UPDATE, DELETE queries
+        # --------------------------------------------
+        movies = queries.get_all_movies()
+        genres = queries.get_all_genres()
 
-# Close the connection to the database
-close_connection(conn, cursor)
+        movieID = movies[0][0]
+        genreID = genres[0][0]
+
+        print("\n--- add_movie_genre(movieID, genreID) ---")
+        result = queries.add_movie_genre(movieID, genreID)
+        print("Rows inserted:", result)
+
+        # Retrieve the ID of the newly inserted relationship
+        movieGenresID = queries.get_movie_genre_id(movieID, genreID)
+
+        display_table(
+            ["movieGenresID", "movieName", "genreName"],
+            queries.get_all_movieGenres()
+        )
+
+        # Get another movie and genre for the update
+        updateMovieID = movies[0][0]
+        updateGenreID = genres[1][0]
+
+        print("\n--- update_movie_genre(movieGenresID, movieID, genreID) ---")
+        result = queries.update_movie_genre(
+            movieGenresID, updateMovieID, updateGenreID
+        )
+        print("Rows updated:", result)
+
+        display_table(
+            ["movieGenresID", "movieName", "genreName"],
+            queries.get_all_movieGenres()
+        )
+
+        print("\n--- delete_movie_genre(movieGenresID) ---")
+        result = queries.delete_movie_genre(movieGenresID)
+        print("Rows deleted:", result)
+
+        display_table(
+            ["movieGenresID", "movieName", "genreName"],
+            queries.get_all_movieGenres()
+        )
+
+        # Extra test for edge cases recommended from our Step 3 Reviews
+
+        # --------------------------------------------
+        # Test invalid IDs
+        # --------------------------------------------
+        print("\n--- get_movie_by_id(invalid ID) ---")
+        print("Result:", queries.get_movie_by_id(-1))
+
+        print("\n--- get_genre_by_id(invalid ID) ---")
+        print("Result:", queries.get_genre_by_id(-1))
+
+        print("\n--- get_movie_genre_id(invalid IDs) ---")
+        print("Result:", queries.get_movie_genre_id(-1, -1))
+
+        # --------------------------------------------
+        # Test duplicate CREATE
+        # --------------------------------------------
+        print("\n--- add_movie_genre(duplicate relationship) ---")
+        result = queries.add_movie_genre(1, 3)
+        print("Rows inserted:", result)
+
+        # --------------------------------------------
+        # Test invalid IDs for UPDATE
+        # --------------------------------------------
+        print("\n--- update_movie_genre(invalid movie ID) ---")
+        result = queries.update_movie_genre(3, -1, 1)
+        print("Rows updated:", result)
+
+    finally:
+        # Close the connection to the database
+        close_connection(conn, cursor)
+
+if __name__ == "__main__":
+    main()
