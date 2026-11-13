@@ -6,11 +6,11 @@
 
 Project Description:
 --------------------------------------------------
-Mewvies is a database driven website where users can rate and review movies.
+Mewvies is a database-driven website where users can rate and review movies.
 
 The database contains five tables: Users, Reviews, Movies, MovieGenres, and Genres. The MovieGenres intersection table connects Movies to Genres.
 
-The Python Application-tier code manages database connections, contains methods that execute SQL queries, and provides controlled access to the data. For example the method, get_user_profile, reads a users profile by their userName.
+The Python application tier code manages database connections, contains methods that execute SQL queries, and provides controlled access to the data. For example, the method, *get_user_profile* reads a user's profile by their userName.
 
 Project Structure
 --------------------------------------------------
@@ -34,35 +34,49 @@ Project Structure
 - MySQL or a compatible MariaDB server
 - mysql-connector-python library
 
-This program was developed on Visual Studio Code and used MySQL as a Database. 
+This program was developed in Visual Studio Code and used MySQL as the database. 
 
 
 Database Setup
 --------------------------------------------------
-You might need two terminals but one works fine for this part. A second terminal is highly recommended one to host your database initialization commands, and a second to run the standalone Python interface application.
+Two terminals are recommended: one for the database setup commands and one for running the Python application
 
-#### 1. Login into MySQL server
-Load the project DDL file.
+#### 1. Start a MySQL or a compatible MariaDB server 
 
+#### 2: On a command promptc, log into MySQL from where the project was saved and run the command on : 
 ```
-mysql -u <user> -p < sql/DDL.sql
+mysql -u <user> -p;
 ```
-
-
+#### 3. Load the project DDL file to create the database and the five tables:
+```
+SOURCE sql/DDL.sql;
+```
+#### 4. Select the database:
+```
+USE mewviews_database;
+```
+#### 5. Load the sample data (DML) so the application can return data to display.
+```
+SOURCE sql/DML.sql;
+```
+#### 6. Confirm tables were loaded:
+```
+SHOW TABLES;
+```
 Running the Application
 --------------------------------------------------
 After setting up the database and installing the required Python library:
-1. On a second terminal, navigate to the root directory (CS340-project/)
-2. Make sure either MySQL or MariaDB server is running on a different terminal.
+#### 1. On a second terminal, navigate to the root directory (CS340-project/)
+#### 2. Make sure either MySQL or MariaDB server is running in a different terminal.
 
 #### 3. Install Dependency
-If you have not installed MySQL connector dependency that allows you to connect to the database, run the following command in the terminal:  
+A requirements file is included to install the dependencies. To install it manually, run the following command in the terminal:  
 
 ```
-python -m pip install mysql-connector-python.
+python -m pip install mysql-connector-python
 ```
 
-This program was developed and tested using MySQL 8.0 Command Line Client (CLI). After the dependecy has installed, run the following command.
+This program was developed and tested using MySQL 8.0 Command Line Client (CLI). After the dependecy been has installed, run the following command.
 
 ```bash
 python src/cli.py
@@ -70,7 +84,7 @@ python src/cli.py
 
 Expected Output
 --------------------------------------------------
-The expected output will be all information on the tables for User, Movie, Review, Genre, MovieGenre. Records or rows will also be returned. 
+The expected output will be all information on the tables for Users, Movies, Reviews, Genres, and MovieGenres will also be returned. 
 
 | Test | Operation | Expected Result |
 | --- | --- | --- |
@@ -94,18 +108,17 @@ The expected output will be all information on the tables for User, Movie, Revie
 
  All other work is orginal.    
 ### cli.py
-It establishes a connection with the database, imports the application-tier class,
-and calls every method in the application-tier. The output is then displayed to demonstrate
+It establishes a connection with the database, imports the application tier class,
+and calls every method in the application tier. The output is then displayed to demonstrate
 successful execution.
 
 Citation:
     Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
-    Used for creating a function that neatly displays into a table the resulting data from the
-    application-tier interface.
+    Used for creating a function that neatly displays the resulting data from the application tier interface in a table.
 ### mewvies.py
 
-This file is the Python Application-Tier code that defines
-the class implementing the application-tier interface.
+This file is the Python application tier code that defines
+the class implementing the application tier interface.
 
 Citation:
     Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
@@ -114,8 +127,7 @@ Citation:
 """
   
 ### db_connector.py
-Citation: Code was adapted from Week 5: Advanced SQL Assignment. Error
-          handling was added for connectiong to database.
+Citation: Code was adapted from Week 5: Advanced SQL Assignment. Error handling was added for connecting to the database
 
 
 Curry, M. (November 2026). CS340 Fall 2026
@@ -123,4 +135,9 @@ Canvas: Advanced SQL Assignment (on Gradescope) [Course material]
 
 ### README.MD
 Google. (November 2026). Gemini [Large language model]. google.com
-Used for optimizing script pathing logic, verifying comment blocks within structural SQL configurations, and formatting comprehensive markdown project documentation layout trees.
+Used for optimizing script pathing logic, verifying comment blocks within structural SQL configurations, and formatting comprehensive Markdown project documentation layout trees.
+
+### README.MD
+Anthropic. (2026, November 12). Claude (Sonnet 5.5) [Large language model]. https://claude.ai
+
+Used to check grammar, reword sentences, and make more detailed database setup steps. 
