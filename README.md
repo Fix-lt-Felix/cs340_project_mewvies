@@ -6,11 +6,11 @@
 
 Project Description:
 --------------------------------------------------
-Mewvies is a database driven website where users can rate and review movies.
+Mewvies is a database-driven website where users can rate and review movies.
 
 The database contains five tables: Users, Reviews, Movies, MovieGenres, and Genres. The MovieGenres intersection table connects Movies to Genres.
 
-The Python Application-tier code manages database connections, contains methods that execute SQL queries, and provides controlled access to the data. For example the method, get_user_profile, reads a users profile by their userName.
+The Python application tier code manages database connections, contains methods that execute SQL queries, and provides controlled access to the data. For example, the method *get_user_profile* reads a user's profile by their userName.
 
 Project Structure
 --------------------------------------------------
@@ -31,46 +31,73 @@ Project Structure
 --------------------------------------------------
 ### Required Software and Tools
 - Python 3
-- MySQL or a compatible MariaDB server
+- MySQL or MariaDB server
 - mysql-connector-python library
 
-This program was developed on Visual Studio Code and used MySQL as a Database. 
+This program was developed in Visual Studio Code and used MySQL as the database. 
 
 
-Database Setup
+## Database Setup
 --------------------------------------------------
-You might need two terminals but one works fine for this part. A second terminal is highly recommended one to host your database initialization commands, and a second to run the standalone Python interface application.
+Two terminals are recommended: one for the database setup commands and one for running the Python application.
 
-#### 1. Login into MySQL server
-Load the project DDL file.
+#### 1. Start a MySQL or MariaDB server. 
 
-```
-mysql -u <user> -p < sql/DDL.sql
-```
-
-
-Running the Application
---------------------------------------------------
-After setting up the database and installing the required Python library:
-1. On a second terminal, navigate to the root directory (CS340-project/)
-2. Make sure either MySQL or MariaDB server is running on a different terminal.
-
-#### 3. Install Dependency
-If you have not installed MySQL connector dependency that allows you to connect to the database, run the following command in the terminal:  
-
-```
-python -m pip install mysql-connector-python.
-```
-
-This program was developed and tested using MySQL 8.0 Command Line Client (CLI). After the dependecy has installed, run the following command.
-
+#### 2. In a terminal, go to the project root folder (CS340-project/) and run the command: 
 ```bash
-python src/cli.py
+mysql -u <user> -p
 ```
+#### 3. Load the project DDL file to create the database and the five tables:
+  ```sql
+  SOURCE sql/DDL.sql;
+  ```
+#### 4. Select the database:
+  ```sql
+  USE mewvies_database;
+  ```
+#### 5. Load the sample data (DML) so the application can return data to display:
+```sql
+SOURCE sql/DML.sql;
+```
+#### 6. Confirm that the tables exist:
+```sql
+SHOW TABLES;
+```
+#### 7. Confirm that the tables contain data:
+```sql
+SELECT COUNT(*) FROM Users;
+```
+To confirm that another table contains data:
+```
+SELECT COUNT(*) FROM Movies;
+```
+## Running the Application
+
+After setting up the database:
+
+1. In a second terminal, navigate to the root directory (`CS340-project/`).
+
+2. Make sure a MySQL or MariaDB server is running in the first terminal.
+
+3. Install the dependencies. A requirements file is included for this:
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+   To install the MySQL connector manually, run:
+   ```bash
+   python -m pip install mysql-connector-python
+   ```
+
+4. After the dependencies have been installed, run the application:
+   ```bash
+   python src/cli.py
+   ```
+
+This program was developed and tested using the MySQL 8.0 Command Line Client (CLI).
 
 Expected Output
 --------------------------------------------------
-The expected output will be all information on the tables for User, Movie, Review, Genre, MovieGenre. Records or rows will also be returned. 
+The expected output will be all information on the tables for Users, Movies, Reviews, Genres, and MovieGenres will also be returned. 
 
 | Test | Operation | Expected Result |
 | --- | --- | --- |
@@ -94,18 +121,17 @@ The expected output will be all information on the tables for User, Movie, Revie
 
  All other work is orginal.    
 ### cli.py
-It establishes a connection with the database, imports the application-tier class,
-and calls every method in the application-tier. The output is then displayed to demonstrate
+It establishes a connection with the database, imports the application tier class,
+and calls every method in the application tier. The output is then displayed to demonstrate
 successful execution.
 
 Citation:
     Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
-    Used for creating a function that neatly displays into a table the resulting data from the
-    application-tier interface.
+    Used for creating a function that neatly displays the resulting data from the application tier interface in a table.
 ### mewvies.py
 
-This file is the Python Application-Tier code that defines
-the class implementing the application-tier interface.
+This file is the Python application tier code that defines
+the class implementing the application tier interface.
 
 Citation:
     Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
@@ -114,8 +140,7 @@ Citation:
 """
   
 ### db_connector.py
-Citation: Code was adapted from Week 5: Advanced SQL Assignment. Error
-          handling was added for connectiong to database.
+Citation: Code was adapted from Week 5: Advanced SQL Assignment. Error handling was added for connecting to the database
 
 
 Curry, M. (November 2026). CS340 Fall 2026
@@ -123,4 +148,9 @@ Canvas: Advanced SQL Assignment (on Gradescope) [Course material]
 
 ### README.MD
 Google. (November 2026). Gemini [Large language model]. google.com
-Used for optimizing script pathing logic, verifying comment blocks within structural SQL configurations, and formatting comprehensive markdown project documentation layout trees.
+Used for optimizing script pathing logic, verifying comment blocks within structural SQL configurations, and formatting comprehensive Markdown project documentation layout trees.
+
+### README.MD
+Anthropic. (2026, November 12). Claude (Sonnet 5.5) [Large language model]. https://claude.ai
+
+Used to check grammar, reword sentences, and make more detailed database setup steps. 
