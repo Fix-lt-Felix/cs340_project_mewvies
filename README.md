@@ -43,43 +43,43 @@ Two terminals are recommended: one for the database setup commands and one for r
 
 #### 1. Start a MySQL or MariaDB server. 
 
-#### 2. In a terminal, go to the project root folder (CS340-project/) and run the command: 
+#### 2. In a terminal, go to the project sql folder (CS340-project/sql) and run the command: 
 ```bash
 mysql -u <user> -p
 ```
-#### 3. Load the project DDL file to create the database and the five tables:
+#### 3. Load the project DDL file to create the database and the five tables and switch to the database:
   ```sql
   SOURCE sql/DDL.sql;
   ```
-#### 4. Select the database:
-  ```sql
-  USE mewvies_database;
-  ```
-#### 5. Load the sample data (DML) so the application can return data to display:
-```sql
-SOURCE sql/DML.sql;
-```
-#### 6. Confirm that the tables exist:
+#### 4. Confirm that the tables exist:
 ```sql
 SHOW TABLES;
 ```
-#### 7. Confirm that the tables contain data:
-```sql
-SELECT COUNT(*) FROM Users;
-```
-To confirm that another table contains data:
-```
-SELECT COUNT(*) FROM Movies;
-```
+#### 5. Confirm that the tables contain data:
+  ```sql
+  SELECT COUNT(*) FROM Users;
+  ```
+  To confirm that another table contains data:
+  ```
+  SELECT COUNT(*) FROM Movies;
+  ```
 ## Running the Application
+--------------------------------------------------
 
 After setting up the database:
 
-1. In a second terminal, navigate to the root directory (`CS340-project/`).
-
-2. Make sure a MySQL or MariaDB server is running in the first terminal.
-
-3. Install the dependencies. A requirements file is included for this:
+#### 1. In a second terminal, navigate to the src folder in the project directory (`CS340-project/src`).
+#### 2. Open the db_connector.py file.
+#### 3. In the create_connection() function, update the host, user, and password with your database credentials.
+  ```python
+  conn = mysql.connector.connect(
+      host='',
+      user='',
+      password='',
+      database='mewvies_database'
+  )
+  ```
+#### 4. Install the dependencies. A requirements file is included for this:
    ```bash
    python -m pip install -r requirements.txt
    ```
@@ -88,9 +88,13 @@ After setting up the database:
    python -m pip install mysql-connector-python
    ```
 
-4. After the dependencies have been installed, run the application:
+#### 5. After the dependencies have been installed, run the application:
    ```bash
    python src/cli.py
+   ```
+   or
+   ```bash
+   py src/cli.py
    ```
 
 This program was developed and tested using the MySQL 8.0 Command Line Client (CLI).
