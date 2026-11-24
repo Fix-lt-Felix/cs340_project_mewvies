@@ -2,7 +2,7 @@
     Group 79 - Mewvies
     CS340 Project Step 3, Fall 2026
     Felix Chavez and Edgar Montalvo Macuixtle
-    Date: 11-05-2026
+    Date: 11-23-2026
 
     mewvies.py:
     This file is the Python Application-Tier code that defines
@@ -13,6 +13,11 @@
         Used for reviewing SQL query syntax to get the average rating of a movie and for
         debugging database joins. Finally, I also asked for help creating my try-except blocks,
         for which is recommended using _rollback for the CUD operations as well.
+
+    Citation:
+        Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
+        Used for converting the Insert, Update, and Delete function to use PL/SQL instead of bare
+        SQL and writing the reset_database function.
 """
 
 import mysql.connector
@@ -42,6 +47,30 @@ class Mewvies_queries(object):
                 self.connection.rollback()
             except mysql.connector.Error as e:
                 print("Error rolling back transaction:", e)
+
+# ---------------------------------------
+# Citation for the following function:
+# Date: 11/23/2026
+# Copied from:
+# Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
+# https://claude.ai
+# Prompt: "Create a function in python that resets the schema and all sample data ."
+
+# ---------------------------------------
+# Resets calling the PLSQL.sql file dropping and reloading every table
+# ---------------------------------------
+
+    # Resets every table
+    def reset_database(self):
+        """Resets the schema and sample data using sp_reset_database."""
+        try:
+            self.cursor.callproc('sp_reset_database')
+            self._commit()
+            return True
+        except mysql.connector.Error as e:
+            print("Error resetting database:", e)
+            self._rollback()
+            return False
 
     # ---------------------------------------
     # Read: SELECT queries
@@ -376,22 +405,25 @@ class Mewvies_queries(object):
             return None
 
     # ---------------------------------------
+    # Citation for the following function:
+    # Date: 11/23/2026
+    # Copied from:
+    # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
+    # https://claude.ai
+    # Prompt: "Convert the add_movie_genre function to use PL/SQL. "
+
+    # ---------------------------------------
     # Create: INSERT query
     # ---------------------------------------
+
     def add_movie_genre(self, movieID, genreID):
-        """ Adds an element to the MovieGenres inersection table """
-        cursor = self.cursor
-
-        sql = """
-        INSERT INTO MovieGenres (movieID, genreID)
-        VALUES (%s, %s)
-        """
+        """ Adds an element to the MovieGenres intersection table
+        Returns the new movieGenresID, or -1 on error. """
         try:
-            cursor.execute(sql, (movieID, genreID))
+            # Third value is the OUT parameter; callproc returns it filled in
+            args = self.cursor.callproc('sp_insert_movieGenre', (movieID, genreID, 0))
             self._commit()
-
-            result = cursor.rowcount
-            return result
+            return args[2]
 
         except mysql.connector.Error as e:
             print("Error adding movieGenre:", e)
@@ -401,23 +433,21 @@ class Mewvies_queries(object):
     # ---------------------------------------
     # Update: UPDATE query
     # ---------------------------------------
+    # Citation for the following function:
+    # Date: 11/23/2026
+    # Copied from:
+    # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
+    # https://claude.ai
+    # Prompt: "Convert the Update function to use PL/SQL. "
 
     def update_movie_genre(self, movieGenresID, movieID, genreID):
-        """ Updates an existing element in the MovieGenres table """
-        cursor = self.cursor
-
-        sql = """
-        UPDATE MovieGenres
-        SET movieID = %s, genreID = %s
-        WHERE movieGenresID = %s
-        """
-
+        """ Updates an existing element in the MovieGenres table using PL/SQL
+            Returns 1 on success, or -1 on error. """
         try:
-            cursor.execute(sql, (movieID, genreID, movieGenresID))
+            self.cursor.callproc('sp_update_movieGenre',
+                                 (movieGenresID, movieID, genreID))
             self._commit()
-
-            rowcount = cursor.rowcount
-            return rowcount
+            return 1
 
         except mysql.connector.Error as e:
             print("Error updating movieGenre:", e)
@@ -427,21 +457,20 @@ class Mewvies_queries(object):
     # ---------------------------------------
     # Delete: DELETE query
     # ---------------------------------------
+    # Citation for the following function:
+    # Date: 11/23/2026
+    # Copied from:
+    # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
+    # https://claude.ai
+    # Prompt: "Convert the Delete function to use PL/SQL. "
+
     def delete_movie_genre(self, movieGenresID):
-        """ Deletes an existing element in the MovieGenres table """
-        cursor = self.cursor
-
-        sql = """
-        DELETE FROM MovieGenres
-        WHERE movieGenresID = %s
-        """
-
+        """ Deletes an existing element in the MovieGenres table using PL/SQL
+            Returns 1 on success, or -1 on error. """
         try:
-            cursor.execute(sql, (movieGenresID,))
+            self.cursor.callproc('sp_delete_movieGenre', (movieGenresID,))
             self._commit()
-
-            rowcount = cursor.rowcount
-            return rowcount
+            return 1
 
         except mysql.connector.Error as e:
             print("Error deleting movieGenre:", e)

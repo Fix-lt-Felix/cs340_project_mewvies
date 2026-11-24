@@ -26,9 +26,9 @@ def create_connection():
     try:
         # replace with your actual DB credentials
         conn = mysql.connector.connect(
-            host='',
-            user='',
-            password='',
+            host='localhost',
+            user='root',
+            password='0nepunch',
             database='mewvies_database'
         )
 
