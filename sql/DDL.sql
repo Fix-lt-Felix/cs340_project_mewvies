@@ -19,7 +19,6 @@
 SET FOREIGN_KEY_CHECKS = 0;
 SET AUTOCOMMIT = 0;
 
-
 -- -------------------------------------------
 -- Create Schema if it does not yet exist  --
 -- -------------------------------------------
