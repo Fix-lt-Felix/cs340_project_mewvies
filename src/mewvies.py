@@ -18,6 +18,7 @@
         Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
         Used for converting the Insert, Update, and Delete function to use PL/SQL instead of bare
         SQL and writing the reset_database function.
+
 """
 
 import mysql.connector
