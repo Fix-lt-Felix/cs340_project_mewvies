@@ -62,7 +62,7 @@ class Mewvies_queries(object):
 
     # Resets every table 
     def reset_database(self):
-        """ Resets the schema and sample data using sp_reset_database. """
+        """ Resets the schema and sample data using sp_reset_database."""
         try:
             self.cursor.callproc('sp_reset_database')
             self._commit()
@@ -476,4 +476,3 @@ class Mewvies_queries(object):
             print("Error deleting movieGenre:", e)
             self._rollback()
             return -1
-        
