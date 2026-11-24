@@ -60,9 +60,9 @@ class Mewvies_queries(object):
 # Resets calling the PLSQL.sql file dropping and reloading every table
 # ---------------------------------------
 
-    # Resets every table 
+    # Resets every table
     def reset_database(self):
-        """ Resets the schema and sample data using sp_reset_database."""
+        """Resets the schema and sample data using sp_reset_database."""
         try:
             self.cursor.callproc('sp_reset_database')
             self._commit()
