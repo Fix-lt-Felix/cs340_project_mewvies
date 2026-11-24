@@ -4,7 +4,7 @@
 *    Felix Chavez and Edgar Montalvo Macuixtle               *
 *    Date: 11-23-2026                                        *
 *                                                            *
-*    PLSQL.sql:                                              *
+*    PLSQL.sql:                                           *
 *    The following is a list of queries used by the          *
 *    application-tier interface (mewvies.py).                *
 *                                                            *
