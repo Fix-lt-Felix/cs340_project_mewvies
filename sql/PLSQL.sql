@@ -57,6 +57,7 @@ DELIMITER //
 CREATE PROCEDURE sp_delete_movieGenre(
     IN p_movieGenresID INT
 )
+    COMMENT 'DELETE a movieGenres element. Requires a movieGenresID.'
     BEGIN
         -- DELETE a movieGenres element. Requires a movieGenresID.
         DECLARE EXIT HANDLER FOR SQLEXCEPTION   

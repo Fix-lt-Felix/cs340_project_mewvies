@@ -97,6 +97,13 @@ def main():
 
     try:
         queries = Mewvies_queries(cursor, conn)
+        
+        print("\n--- reset_database() ---")
+        if queries.reset_database():
+            print("Database reset to sample data.")
+        else:
+            print("Reset failed. Check the error above.")
+            return
 
         # ---------------------------------------
         # Read: SELECT queries
