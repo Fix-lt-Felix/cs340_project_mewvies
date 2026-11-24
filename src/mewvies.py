@@ -404,7 +404,7 @@ class Mewvies_queries(object):
             print("Error retrieving movies by genre:", e)
             return None
 
-     # ---------------------------------------
+    # ---------------------------------------
     # Create: INSERT query
     # ---------------------------------------
     # Citation for the following function:
