@@ -14,11 +14,19 @@
 *    Claude was used to convert the orginal SQL INSERT,      *
 *    UPDATE, and DELETE statements for the movieGenres table *
 *    into MYQSL stored procedures.                           *
-*    Claude identified syntax errors in drafts, suggested    *
-*    the exception handler and DROP PROCEDURE IF EXISTS      *
-*    lines, and wrote test queries.                          *
+*                                                            *
 ************************************************************ */
 
+-- -------------------------------
+-- Insert Stored Procedure                                 --
+--                                                         --
+-- Citation:                                               --        
+-- Anthropic. (November 2026). Claude (Claude Sonnet 5.5)  --
+-- [Large language model]. https://claude.ai               --
+-- Date: 11/23/2026                                        --
+-- Prompt: Convert this sql INSERT into a stored           --
+-- procedure                                               --
+-- -------------------------------------------             --
 DROP PROCEDURE IF EXISTS sp_insert_movieGenre;
 DELIMITER //
 CREATE PROCEDURE sp_insert_movieGenre (
@@ -37,6 +45,17 @@ DELIMITER ;
 
 DROP PROCEDURE IF EXISTS sp_update_movieGenre;
 DELIMITER //
+
+-- -------------------------------
+-- Update Stored Procedure                                 --
+--                                                         --
+-- Citation:                                               --        
+-- Anthropic. (November 2026). Claude (Claude Sonnet 5.5)  --
+-- [Large language model]. https://claude.ai               --
+-- Date: 11/23/2026                                        --
+-- Prompt: Convert this sql UPDATE into a stored           --
+-- procedure                                               --
+-- -------------------------------------------             --
 CREATE PROCEDURE sp_update_movieGenre (
     IN p_movieGenresID INT, 
     IN p_movieID INT, 
@@ -52,6 +71,16 @@ CREATE PROCEDURE sp_update_movieGenre (
     END //
 DELIMITER ;
 
+-- -------------------------------
+-- Delete Stored Procedure                                 --
+--                                                         --
+-- Citation:                                               --        
+-- Anthropic. (November 2026). Claude (Claude Sonnet 5.5)  --
+-- [Large language model]. https://claude.ai               --
+-- Date: 11/23/2026                                        --
+-- Prompt: Convert this sql DELETE into a stored           --
+-- procedure                                               --
+-- -------------------------------------------             --
 DROP PROCEDURE IF EXISTS sp_delete_movieGenre;
 DELIMITER //
 CREATE PROCEDURE sp_delete_movieGenre(

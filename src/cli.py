@@ -15,6 +15,10 @@
         Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
         Used for creating a function that neatly displays into a table the resulting data from the
         application-tier interface.
+
+    Citation:
+        Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
+        Used for adding a test to let the user know if the database reset passed or failed.
 """
 
 from db_connector import create_connection, close_connection
@@ -30,6 +34,7 @@ from mewvies import Mewvies_queries
 # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
 # https://claude.ai
 # Prompt: "Create a function in python that neatly displays the MySQL output [(id,...)...] into a table."
+# ---------------------------------------
 
 
 def display_table(columns, rows):
@@ -104,7 +109,9 @@ def main():
         # Copied from:
         # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
         # https://claude.ai
-        # Prompt: "Add a call to reset_database in cli.py so the reset runs before the tests. "
+        # Prompt: "I would like to let the user know if the reset passed or failed"
+        # ---------------------------------------
+
         print("\n--- reset_database() ---")
         if queries.reset_database():
             print("Database reset to sample data.")
