@@ -55,6 +55,7 @@ class Mewvies_queries(object):
 # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
 # https://claude.ai
 # Prompt: "Create a function in python that resets the schema and all sample data ."
+# ---------------------------------------
 
 # ---------------------------------------
 # Resets calling the PLSQL.sql file dropping and reloading every table
@@ -433,12 +434,15 @@ class Mewvies_queries(object):
     # ---------------------------------------
     # Update: UPDATE query
     # ---------------------------------------
+
+    # ---------------------------------------
     # Citation for the following function:
     # Date: 11/23/2026
     # Copied from:
     # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
     # https://claude.ai
     # Prompt: "Convert the Update function to use PL/SQL. "
+    # ---------------------------------------
 
     def update_movie_genre(self, movieGenresID, movieID, genreID):
         """ Updates an existing element in the MovieGenres table using PL/SQL
@@ -457,12 +461,15 @@ class Mewvies_queries(object):
     # ---------------------------------------
     # Delete: DELETE query
     # ---------------------------------------
+
+    # ---------------------------------------
     # Citation for the following function:
     # Date: 11/23/2026
     # Copied from:
     # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
     # https://claude.ai
     # Prompt: "Convert the Delete function to use PL/SQL. "
+    # ---------------------------------------
 
     def delete_movie_genre(self, movieGenresID):
         """ Deletes an existing element in the MovieGenres table using PL/SQL

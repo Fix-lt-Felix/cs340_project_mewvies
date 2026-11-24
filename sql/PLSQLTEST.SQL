@@ -1,3 +1,19 @@
+/* ***********************************************************
+*    Group 79 - Mewvies                                      *
+*    CS340 Project Step 3, Fall 2026                         *
+*    Felix Chavez and Edgar Montalvo Macuixtle               *
+*    Date: 11-23-2026                                        *
+*                                                            *
+*    PLSQL.sql:                                              *
+*    The following is a list of queries used by the          *
+*    application-tier interface (mewvies.py).                *
+*                                                            *
+*    Citation:                                               *
+*    Anthropic. (November 2026). Claude (Claude Sonnet 5.5)  * 
+*    [Large language model]. https://claude.ai               *
+*    Claude was used to program a test program for the       *
+*    PLSQL.sql file                                          *                         
+************************************************************ */
 -- Setup: a movie, a genre, a link, and a child table that references the link
 INSERT INTO Movies (movieName, releaseDate) VALUES ('Test Movie', '2001-05-18');
 SET @m = LAST_INSERT_ID();

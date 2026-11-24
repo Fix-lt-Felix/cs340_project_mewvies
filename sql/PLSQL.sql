@@ -4,7 +4,7 @@
 *    Felix Chavez and Edgar Montalvo Macuixtle               *
 *    Date: 11-23-2026                                        *
 *                                                            *
-*    PLSQL.sql:                                                *
+*    PLSQL.sql:                                              *
 *    The following is a list of queries used by the          *
 *    application-tier interface (mewvies.py).                *
 *                                                            *
@@ -13,12 +13,17 @@
 *    [Large language model]. https://claude.ai               *
 *    Claude was used to convert the orginal SQL INSERT,      *
 *    UPDATE, and DELETE statements for the movieGenres table *
-*    into MYQSL stored procedures.                           *
-*    Claude identified syntax errors in drafts, suggested    *
-*    the exception handler and DROP PROCEDURE IF EXISTS      *
-*    lines, and wrote test queries.                          *
+*    into MYQSL stored procedures.                           *                         
 ************************************************************ */
 
+-- -------------------------------
+-- Citation for the following function:                                               --
+-- Date: 11/23/2026                                                                   --
+-- Copied from:                                                                       --
+-- Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].     --
+-- https://claude.ai                                                                  --
+-- Prompt: Convert this code into a stored insert procedure                           --
+-- -------------------------------
 DROP PROCEDURE IF EXISTS sp_insert_movieGenre;
 DELIMITER //
 CREATE PROCEDURE sp_insert_movieGenre (
@@ -34,6 +39,15 @@ BEGIN
     SET p_newMovieGenresID = LAST_INSERT_ID();
 END //
 DELIMITER ;
+
+-- -------------------------------
+-- Citation for the following function:                                               --
+-- Date: 11/23/2026                                                                   --
+-- Copied from:                                                                       --
+-- Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].     --
+-- https://claude.ai                                                                  --
+-- Prompt: Convert this code into a stored update procedures                          --
+-- -------------------------------
 
 DROP PROCEDURE IF EXISTS sp_update_movieGenre;
 DELIMITER //
@@ -51,6 +65,15 @@ CREATE PROCEDURE sp_update_movieGenre (
         WHERE movieGenresID = p_movieGenresID;
     END //
 DELIMITER ;
+
+-- -------------------------------
+-- Citation for the following function:                                               --
+-- Date: 11/23/2026                                                                   --
+-- Copied from:                                                                       --
+-- Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].     --
+-- https://claude.ai                                                                  --
+-- Prompt: Convert this code into a delete update procedures                          --
+-- -------------------------------
 
 DROP PROCEDURE IF EXISTS sp_delete_movieGenre;
 DELIMITER //

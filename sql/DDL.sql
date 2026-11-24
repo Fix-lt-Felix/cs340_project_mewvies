@@ -9,8 +9,11 @@
 *    checking for existence and droping those that do exist. *
 *    Then 3 sample rows will be inserted to each table.      *
 *                                                            *
-*    CITATIONS: All work in this file is our own original    *
-*               work, no AI was used.                        *
+*    Citation:                                               *
+*    Anthropic. (November 2026). Claude (Claude Sonnet 5.5)  * 
+*    [Large language model]. https://claude.ai               *
+*    Claude was used to write the sp_reset_database          *
+*    procedure that resets the database                      *
 ************************************************************ */
 
 -- -------------------------------
@@ -27,8 +30,13 @@ CREATE SCHEMA IF NOT EXISTS mewvies_database DEFAULT CHARACTER SET utf8 ;
 USE mewvies_database;
 
 -- -------------------------------------------
--- Reset Procedure  --
+-- Reset Procedure                                            --
+--    Citation:                                               --
+--    Anthropic. (November 2026). Claude (Claude Sonnet 5.5)  -- 
+--    [Large language model]. https://claude.ai               --
+--    Prompt: Create a procedure that resets the database     --
 -- -------------------------------------------
+
 DROP PROCEDURE IF EXISTS sp_reset_database;
 DELIMITER //
 CREATE PROCEDURE sp_reset_database ()
