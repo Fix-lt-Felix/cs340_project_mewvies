@@ -405,15 +405,14 @@ class Mewvies_queries(object):
             return None
 
     # ---------------------------------------
+    # Create: INSERT query
+    # ---------------------------------------
     # Citation for the following function:
     # Date: 11/23/2026
     # Copied from:
     # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
     # https://claude.ai
     # Prompt: "Convert the add_movie_genre function to use PL/SQL. "
-
-    # ---------------------------------------
-    # Create: INSERT query
     # ---------------------------------------
 
     def add_movie_genre(self, movieID, genreID):
@@ -438,7 +437,8 @@ class Mewvies_queries(object):
     # Copied from:
     # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
     # https://claude.ai
-    # Prompt: "Convert the Update function to use PL/SQL. "
+    # Prompt: "Convert the update_move_genre function to use PL/SQL. "
+    # ---------------------------------------
 
     def update_movie_genre(self, movieGenresID, movieID, genreID):
         """ Updates an existing element in the MovieGenres table using PL/SQL
@@ -462,7 +462,8 @@ class Mewvies_queries(object):
     # Copied from:
     # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
     # https://claude.ai
-    # Prompt: "Convert the Delete function to use PL/SQL. "
+    # Prompt: "Convert the delete_movie_genre function to use PL/SQL. "
+    # ---------------------------------------
 
     def delete_movie_genre(self, movieGenresID):
         """ Deletes an existing element in the MovieGenres table using PL/SQL
