@@ -97,7 +97,14 @@ def main():
 
     try:
         queries = Mewvies_queries(cursor, conn)
-        
+
+        # ---------------------------------------
+        # Citation for the following function:
+        # Date: 11/23/2026
+        # Copied from:
+        # Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model].
+        # https://claude.ai
+        # Prompt: "Add a call to reset_database in cli.py so the reset runs before the tests. "
         print("\n--- reset_database() ---")
         if queries.reset_database():
             print("Database reset to sample data.")

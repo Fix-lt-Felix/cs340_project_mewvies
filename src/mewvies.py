@@ -16,7 +16,8 @@
 
     Citation:
         Anthropic. (November 2026). Claude (Claude Sonnet 5.5) [Large language model]. https://claude.ai
-        Used for converting the Insert, Update, and Delete function to use PL/SQL instead of bare SQL and writing the reset_database function.
+        Used for converting the Insert, Update, and Delete function to use PL/SQL instead of bare
+        SQL and writing the reset_database function.
 """
 
 import mysql.connector
@@ -464,7 +465,7 @@ class Mewvies_queries(object):
     # Prompt: "Convert the Delete function to use PL/SQL. "
 
     def delete_movie_genre(self, movieGenresID):
-        """ Deletes an existing element in the MovieGenres table using PL/SQL         
+        """ Deletes an existing element in the MovieGenres table using PL/SQL
             Returns 1 on success, or -1 on error. """
         try:
             self.cursor.callproc('sp_delete_movieGenre', (movieGenresID,))
@@ -475,3 +476,4 @@ class Mewvies_queries(object):
             print("Error deleting movieGenre:", e)
             self._rollback()
             return -1
+        
